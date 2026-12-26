@@ -8,32 +8,19 @@
 </head>
 <body>
 
-    <!-- Aquarius Constellation + Progress Nodes -->
-    <div class="constellation">
-        <div class="star star-1 node"></div>
-        <div class="star star-2"></div>
-        <div class="star star-3 node"></div>
-        <div class="star star-4"></div>
-        <div class="star star-5 node bright"></div>
-        <div class="star star-6"></div>
-        <div class="star star-7 node"></div>
-        <div class="star star-8"></div>
-        <div class="star star-9"></div>
-        <div class="star star-10 node"></div>
-        <div class="star star-11"></div>
-        <div class="star star-12"></div>
-    </div>
+    <!-- Aquarius Constellation -->
+    <div class="constellation" id="constellation"></div>
 
     <div class="container">
         <h1>Transcendence Clock</h1>
 
         <!-- Capability Rings -->
         <div class="rings">
-            <div class="ring ring-1"></div> <!-- Agentic Performance -->
-            <div class="ring ring-2"></div> <!-- Recursive Self-Improvement -->
-            <div class="ring ring-3"></div> <!-- Long-Horizon Planning -->
-            <div class="ring ring-4"></div> <!-- Frontier Capability Jumps -->
-            <div class="ring midnight-arc"></div> <!-- Overall minutes to midnight -->
+            <div class="ring ring-1" title="Agentic Performance"></div>
+            <div class="ring ring-2" title="Recursive Self-Improvement"></div>
+            <div class="ring ring-3" title="Long-Horizon Planning"></div>
+            <div class="ring ring-4" title="Frontier Capability Jumps"></div>
+            <div class="ring midnight-arc" title="Minutes to Midnight"></div>
         </div>
 
         <div class="clock">
@@ -44,16 +31,37 @@
             <div class="marker marker-6"></div>
             <div class="marker marker-9"></div>
 
-            <div class="hand hour-hand"></div>
-            <div class="hand minute-hand"></div>
-            <div class="hand second-hand"></div>
+            <div class="hand hour-hand" id="hour-hand"></div>
+            <div class="hand minute-hand" id="minute-hand"></div>
+            <div class="hand second-hand" id="second-hand"></div>
 
             <div class="center-dot"></div>
         </div>
 
-        <p class="subtitle">Aquarius • Fixed at 23:45</p>
-        <p class="caption">Capability Rings — Updated 24 Dec 2026 • Strong signals in coding & abstract reasoning</p>
+        <div class="time-display">
+            <div class="symbolic-time" id="symbolic-time">--:--</div>
+            <div class="minutes-label" id="minutes-label">Calculating…</div>
+        </div>
+
+        <p class="subtitle">Aquarius • Symbolic AI Time</p>
+        <p class="caption">Midnight = full recursive self-improvement + civilization-scale autonomy</p>
+
+        <div class="methodology">
+            <details>
+                <summary>How the time is determined</summary>
+                <ul>
+                    <li>Evidence of AI systems improving their own research / training loops</li>
+                    <li>Long-horizon autonomous goal pursuit</li>
+                    <li>Self-correction and compounding self-improvement</li>
+                    <li>Agentic performance on complex real-world tasks</li>
+                    <li>Frontier jumps in reasoning and abstraction</li>
+                    <li>Reduction in required human oversight</li>
+                </ul>
+                <p class="note">The time is set by an assessment of public signals. It is symbolic, not a prediction.</p>
+            </details>
+        </div>
     </div>
 
+    <script src="script.js"></script>
 </body>
 </html>
