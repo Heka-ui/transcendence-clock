@@ -1,0 +1,274 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at center, #0b0e1a 0%, #05070f 70%, #000000 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #e0e7ff;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Aquarius Constellation */
+.constellation {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 6px 1px rgba(165, 180, 252, 0.6);
+}
+
+.star-1  { width: 3px; height: 3px; top: 18%; left: 22%; }
+.star-2  { width: 2.5px; height: 2.5px; top: 25%; left: 28%; }
+.star-3  { width: 3px; height: 3px; top: 32%; left: 34%; }
+.star-4  { width: 2px; height: 2px; top: 28%; left: 42%; }
+.star-5  { width: 3.5px; height: 3.5px; top: 22%; left: 48%; }
+.star-6  { width: 2.5px; height: 2.5px; top: 30%; left: 55%; }
+.star-7  { width: 3px; height: 3px; top: 38%; left: 62%; }
+.star-8  { width: 2px; height: 2px; top: 45%; left: 58%; }
+.star-9  { width: 2.5px; height: 2.5px; top: 48%; left: 68%; }
+.star-10 { width: 3px; height: 3px; top: 55%; left: 72%; }
+.star-11 { width: 2px; height: 2px; top: 42%; left: 75%; }
+.star-12 { width: 2.5px; height: 2.5px; top: 35%; left: 80%; }
+
+.star.node {
+    box-shadow: 0 0 10px 2px rgba(165, 180, 252, 0.9);
+}
+
+.star.node.bright {
+    box-shadow: 0 0 14px 3px rgba(199, 210, 254, 1);
+    background: #e0e7ff;
+}
+
+/* Main container */
+.container {
+    text-align: center;
+    z-index: 2;
+    position: relative;
+}
+
+h1 {
+    font-size: 2.3rem;
+    font-weight: 300;
+    letter-spacing: 6px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    color: #c7d2fe;
+    text-shadow: 0 0 20px rgba(165, 180, 252, 0.4);
+}
+
+/* Capability Rings - positioned behind the clock */
+.rings {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 420px;
+    height: 420px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.ring {
+    position: absolute;
+    border-radius: 50%;
+    border-style: solid;
+    border-color: transparent;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Ring 1 – Agentic / Coding (HIGH) */
+.ring-1 {
+    width: 400px;
+    height: 400px;
+    border-width: 3px;
+    border-top-color: rgba(129, 140, 248, 0.85);
+    border-right-color: rgba(129, 140, 248, 0.7);
+    border-bottom-color: rgba(129, 140, 248, 0.35);
+    border-left-color: rgba(129, 140, 248, 0.2);
+    transform: translate(-50%, -50%) rotate(-15deg);
+}
+
+/* Ring 2 – Self-improvement signals */
+.ring-2 {
+    width: 370px;
+    height: 370px;
+    border-width: 2.5px;
+    border-top-color: rgba(167, 139, 250, 0.75);
+    border-right-color: rgba(167, 139, 250, 0.55);
+    border-bottom-color: rgba(167, 139, 250, 0.25);
+    border-left-color: rgba(167, 139, 250, 0.15);
+    transform: translate(-50%, -50%) rotate(35deg);
+}
+
+/* Ring 3 – Abstract Reasoning (ARC) */
+.ring-3 {
+    width: 340px;
+    height: 340px;
+    border-width: 2.5px;
+    border-top-color: rgba(147, 197, 253, 0.8);
+    border-right-color: rgba(147, 197, 253, 0.6);
+    border-bottom-color: rgba(147, 197, 253, 0.3);
+    border-left-color: rgba(147, 197, 253, 0.15);
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Ring 4 – Frontier jumps */
+.ring-4 {
+    width: 310px;
+    height: 310px;
+    border-width: 2px;
+    border-top-color: rgba(224, 231, 255, 0.85);
+    border-right-color: rgba(224, 231, 255, 0.6);
+    border-bottom-color: rgba(224, 231, 255, 0.25);
+    border-left-color: rgba(224, 231, 255, 0.15);
+    transform: translate(-50%, -50%) rotate(20deg);
+}
+
+/* Minutes-to-Midnight arc */
+.midnight-arc {
+    width: 430px;
+    height: 430px;
+    border-width: 2px;
+    border-top-color: rgba(248, 113, 113, 0.72);
+    border-right-color: rgba(248, 113, 113, 0.35);
+    border-bottom-color: rgba(248, 113, 113, 0.1);
+    border-left-color: transparent;
+    transform: translate(-50%, -50%) rotate(-75deg);
+}
+
+/* The actual clock - must be above the rings */
+.clock {
+    width: 280px;
+    height: 280px;
+    margin: 0 auto 30px;
+    position: relative;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #1e293b, #0f172a);
+    box-shadow: 
+        0 0 0 8px #1e293b,
+        0 0 40px rgba(99, 102, 241, 0.25),
+        inset 0 0 30px rgba(0, 0, 0, 0.6);
+    z-index: 5;
+}
+
+.face {
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(165, 180, 252, 0.15);
+}
+
+/* Hour markers */
+.marker {
+    position: absolute;
+    background: #a5b4fc;
+    border-radius: 2px;
+}
+
+.marker-12 {
+    width: 4px;
+    height: 16px;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.marker-3 {
+    width: 16px;
+    height: 4px;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+}
+
+.marker-6 {
+    width: 4px;
+    height: 16px;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.marker-9 {
+    width: 16px;
+    height: 4px;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+}
+
+/* Hands fixed at 23:45 */
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    border-radius: 4px;
+}
+
+.hour-hand {
+    width: 6px;
+    height: 70px;
+    background: linear-gradient(to top, #818cf8, #c7d2fe);
+    transform: translateX(-50%) rotate(332.5deg);
+    box-shadow: 0 0 10px rgba(129, 140, 248, 0.6);
+}
+
+.minute-hand {
+    width: 4px;
+    height: 95px;
+    background: linear-gradient(to top, #a5b4fc, #e0e7ff);
+    transform: translateX(-50%) rotate(30deg);
+    box-shadow: 0 0 8px rgba(165, 180, 252, 0.5);
+}
+
+.second-hand {
+    width: 2px;
+    height: 105px;
+    background: #f472b6;
+    transform: translateX(-50%) rotate(0deg);
+    opacity: 0.55;
+}
+
+.center-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    background: #e0e7ff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 12px #a5b4fc;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+    color: #94a3b8;
+    font-weight: 300;
+    margin-bottom: 8px;
+}
+
+.caption {
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    color: #64748b;
+    font-weight: 300;
+}
