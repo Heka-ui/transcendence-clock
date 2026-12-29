@@ -1,0 +1,40 @@
+{
+  "sources": [
+    {
+      "name": "OpenAI Blog",
+      "url": "https://openai.com/blog",
+      "weight": "high",
+      "type": "lab"
+    },
+    {
+      "name": "Anthropic News",
+      "url": "https://www.anthropic.com/news",
+      "weight": "high",
+      "type": "lab"
+    },
+    {
+      "name": "Google DeepMind Blog",
+      "url": "https://deepmind.google/discover/blog/",
+      "weight": "high",
+      "type": "lab"
+    },
+    {
+      "name": "SWE-bench Leaderboard",
+      "url": "https://www.swebench.com/",
+      "weight": "high",
+      "type": "benchmark"
+    },
+    {
+      "name": "arXiv cs.AI recent",
+      "url": "https://arxiv.org/list/cs.AI/recent",
+      "weight": "medium",
+      "type": "research"
+    },
+    {
+      "name": "arXiv cs.LG recent",
+      "url": "https://arxiv.org/list/cs.LG/recent",
+      "weight": "medium",
+      "type": "research"
+    }
+  ]
+}
