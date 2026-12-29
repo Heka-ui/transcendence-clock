@@ -1,13 +1,15 @@
 """
-Transcendence Clock Agent (Version 2)
+Transcendence Clock Agent (Version 3 - Fully Automatic)
 - Fetches source pages
-- Simple scoring system
-- History log
-- Semi-automatic (you still approve)
+- Scores signals
+- Updates time.json automatically
+- Pushes to GitHub automatically
+- Safe for Task Scheduler
 """
 
 import json
 import os
+import sys
 from datetime import datetime, date
 from pathlib import Path
 import requests
@@ -20,14 +22,22 @@ WORKSPACE = Path(__file__).parent
 TIME_FILE = WORKSPACE / "time.json"
 SOURCES_FILE = WORKSPACE / "sources.json"
 HISTORY_FILE = WORKSPACE / "history.json"
+LOG_FILE = WORKSPACE / "agent.log"
 
 HEADERS = {
-    "User-Agent": "TranscendenceClockAgent/2.0 (research; educational)"
+    "User-Agent": "TranscendenceClockAgent/3.0 (research; educational)"
 }
 
 # --------------------------------------------------
 # Helpers
 # --------------------------------------------------
+def log(message: str):
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    line = f"[{timestamp}] {message}"
+    print(line)
+    with open(LOG_FILE, "a", encoding="utf-8") as f:
+        f.write(line + "\n")
+
 def load_json(path: Path, default=None):
     if not path.exists():
         return default if default is not None else {}
@@ -51,17 +61,15 @@ def fetch_page(url: str) -> str:
         r = requests.get(url, headers=HEADERS, timeout=12)
         r.raise_for_status()
         soup = BeautifulSoup(r.text, "lxml")
-
         for tag in soup(["script", "style", "nav", "footer", "header"]):
             tag.decompose()
-
         text = soup.get_text(separator=" ", strip=True)
         return text[:3000]
     except Exception as e:
         return f"[Could not fetch: {e}]"
 
 # --------------------------------------------------
-# Simple keyword scoring
+# Scoring
 # --------------------------------------------------
 POSITIVE_KEYWORDS = [
     "autonomous", "agent", "self-improve", "self-improvement", "recursive",
@@ -87,22 +95,18 @@ def score_text(text: str) -> int:
     return score
 
 # --------------------------------------------------
-# Main analysis
+# Analysis
 # --------------------------------------------------
 def analyse() -> dict:
-    sources = load_json(SOURCES_FILE, {"sources": []})["sources"]
+    sources = load_json(SOURCES_FILE, {"sources": []}).get("sources", [])
     current = get_current_minutes()
 
-    print("\n" + "="*65)
-    print("TRANSCENDENCE CLOCK AGENT v2")
-    print("="*65)
-    print(f"Current: {current} minutes to midnight\n")
-
+    log(f"Current time: {current} minutes to midnight")
     total_score = 0
     details = []
 
     for src in sources:
-        print(f"Fetching: {src['name']} ...")
+        log(f"Fetching: {src['name']}")
         text = fetch_page(src["url"])
         raw_score = score_text(text)
 
@@ -118,19 +122,12 @@ def analyse() -> dict:
         details.append({
             "name": src["name"],
             "weight": weight,
-            "raw": raw_score,
             "final": final
         })
-        print(f"   → score: {final:+d}")
+        log(f"  → score: {final:+d}")
 
-    print("\n" + "-"*65)
-    print("Scoring summary")
-    print("-"*65)
-    for d in details:
-        print(f"  {d['name']:<30} {d['final']:+d}  ({d['weight']})")
-    print(f"\nTotal score: {total_score:+d}")
+    log(f"Total score: {total_score:+d}")
 
-    # Convert score to suggested change
     if total_score >= 8:
         delta = -3
     elif total_score >= 4:
@@ -145,15 +142,14 @@ def analyse() -> dict:
         delta = 0
 
     proposed = max(0, min(60, current + delta))
-    reason = f"Automatic score {total_score:+d} → suggested change {delta:+d}"
+    reason = f"Automatic score {total_score:+d} → change {delta:+d}"
 
     return {
         "current": current,
         "proposed": proposed,
         "delta": delta,
         "total_score": total_score,
-        "reason": reason,
-        "details": details
+        "reason": reason
     }
 
 # --------------------------------------------------
@@ -167,61 +163,53 @@ def add_to_history(entry: dict):
     save_json(HISTORY_FILE, history)
 
 # --------------------------------------------------
-# Main
+# Main (fully automatic)
 # --------------------------------------------------
 def main():
+    log("=" * 50)
+    log("Transcendence Clock Agent v3 – Automatic run started")
+
     if not TIME_FILE.exists():
-        print("ERROR: time.json not found")
+        log("ERROR: time.json not found")
         return
 
     result = analyse()
 
-    print("\n" + "="*65)
-    print("PROPOSAL")
-    print("="*65)
-    print(f"Current:   {result['current']} min to midnight")
-    print(f"Proposed:  {result['proposed']} min to midnight")
-    print(f"Change:    {result['delta']:+d}")
-    print(f"Reason:    {result['reason']}")
-    print("="*65)
+    log(f"Proposed: {result['proposed']} minutes (change {result['delta']:+d})")
 
     if result["delta"] == 0:
-        print("\nNo change recommended.")
+        log("No change needed.")
+        log("Run finished.")
         return
 
-    approve = input("\nApply this change? (yes/no): ").strip().lower()
+    # Apply change automatically
+    data = {
+        "minutesToMidnight": result["proposed"],
+        "lastUpdated": str(date.today()),
+        "note": result["reason"]
+    }
+    save_json(TIME_FILE, data)
 
-    if approve in ("yes", "y"):
-        data = {
-            "minutesToMidnight": result["proposed"],
-            "lastUpdated": str(date.today()),
-            "note": result["reason"]
-        }
-        save_json(TIME_FILE, data)
+    add_to_history({
+        "timestamp": datetime.now().isoformat(timespec="seconds"),
+        "from": result["current"],
+        "to": result["proposed"],
+        "delta": result["delta"],
+        "score": result["total_score"],
+        "reason": result["reason"]
+    })
 
-        add_to_history({
-            "timestamp": datetime.now().isoformat(timespec="seconds"),
-            "from": result["current"],
-            "to": result["proposed"],
-            "delta": result["delta"],
-            "score": result["total_score"],
-            "reason": result["reason"]
-        })
+    log("time.json updated")
+    log("history.json updated")
 
-        print("\n✓ time.json updated")
-        print("✓ history.json updated")
-
-        push = input("Push to GitHub so the live clock updates? (yes/no): ").strip().lower()
-        if push in ("yes", "y"):
-            os.system("git add time.json history.json")
-            commit_msg = f'Agent: {result["proposed"]} minutes to midnight'
-            os.system(f'git commit -m "{commit_msg}"')
-            os.system("git push")
-            print("✓ Pushed. Live site will update shortly.")
-        else:
-            print("Skipped push.")
-    else:
-        print("\nNo changes made.")
+    # Push to GitHub
+    os.chdir(WORKSPACE)
+    os.system("git add time.json history.json")
+    commit_msg = f'Agent: {result["proposed"]} minutes to midnight'
+    os.system(f'git commit -m "{commit_msg}"')
+    os.system("git push")
+    log("Pushed to GitHub")
+    log("Run finished successfully.")
 
 if __name__ == "__main__":
     main()
