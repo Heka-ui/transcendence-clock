@@ -22,5 +22,13 @@
     "delta": -3,
     "score": 20,
     "reason": "Automatic score +20 \u2192 change -3"
+  },
+  {
+    "timestamp": "2027-01-02T21:13:09",
+    "from": 9,
+    "to": 6,
+    "delta": -3,
+    "score": 29,
+    "reason": "Automatic score +29 \u2192 change -3"
   }
 ]
